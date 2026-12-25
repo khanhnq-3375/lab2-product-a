@@ -6,9 +6,9 @@ import { ButtonLink, Facts, Loading, Page, Panel, Status, Table } from "@/compon
 import { useUser } from "@/components/user-context";
 import { useApi } from "@/lib/client";
 import { at, day, num, signed, yen } from "@/lib/format";
-import type { Evaluation, Lot, Movement, Trade } from "@/lib/types";
+import type { Evaluation, Lot, LotTrade, Movement } from "@/lib/types";
 
-type Data = { lot: Lot; evaluations: Evaluation[]; movements: Movement[]; trades: Trade[] };
+type Data = { lot: Lot; evaluations: Evaluation[]; movements: Movement[]; trades: LotTrade[] };
 
 export default function LotPage() {
   const { id } = useParams<{ id: string }>();

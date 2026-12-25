@@ -38,6 +38,8 @@ export type Participant = {
 
 export type ParticipantRow = Omit<Participant, "contact" | "note" | "reference_no" | "valid_from">;
 
+export type LotTrade = Pick<Trade, "id" | "code" | "kind" | "buyer_name" | "effective_qty" | "effective_amount" | "status">;
+
 export type AuditLog = {
   id: number; occurred_at: string; actor_name: string; action: string; succeeded: boolean; entity: string; entity_code: string;
   trade_code: string | null; business_date: string | null; participant_code: string | null;
@@ -48,9 +50,14 @@ export type Account = {
   id: string; email: string; display_name: string; status: "active" | "suspended"; profile_roles: { role_code: Role }[];
 };
 
-export type Options = {
+export type LotOptions = {
   business_date: string;
   items: { code: string; name: string; unit: string }[];
+  wholesalers: { id: number; name: string }[];
+};
+
+export type Options = {
+  business_date: string;
   participants: { id: number; code: string; name: string; kind: string; basis: string | null; valid_to: string | null; qualification_error: string | null }[];
   lots: { id: number; code: string; business_date: string; item_name: string; unit: string; available_qty: number; evaluation_result: string | null }[];
 };

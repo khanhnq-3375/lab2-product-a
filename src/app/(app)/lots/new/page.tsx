@@ -5,10 +5,10 @@ import { ScreenLink } from "@/components/screen-link";
 import { Button, Feedback, Field, Loading, Message, Page, Panel } from "@/components/ui";
 import { send, useApi, useSubmit } from "@/lib/client";
 import { day } from "@/lib/format";
-import type { Options } from "@/lib/types";
+import type { LotOptions } from "@/lib/types";
 
 export default function NewLotPage() {
-  const { data, error } = useApi<Options>("/api/options");
+  const { data, error } = useApi<LotOptions>("/api/lots/options");
   const form = useSubmit();
   const [created, setCreated] = useState<{ id: number; code: string } | null>(null);
   if (!data) return <Page title="ロット受付登録" screen="SCR-11"><Loading error={error} /></Page>;
@@ -39,7 +39,7 @@ export default function NewLotPage() {
             <Field label="卸売業者" required>
               <select className="control" name="wholesaler_id" required defaultValue="">
                 <option value="" disabled>選択してください</option>
-                {data.participants.filter((p) => p.kind === "卸売業者").map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                {data.wholesalers.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
             </Field>
             <Field label="品目" required>

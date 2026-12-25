@@ -2,16 +2,21 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ROLES, type Role, type User } from "../src/lib/roles";
 
-const state = vi.hoisted(() => ({ user: null as unknown, tables: {} as Record<string, unknown[]> }));
+const state = vi.hoisted(() => ({ user: null as unknown, tables: {} as Record<string, unknown[]>, selected: {} as Record<string, string> }));
 vi.mock("server-only", () => ({}));
 vi.mock("../src/lib/session", () => ({ getUser: async () => state.user }));
 vi.mock("../src/lib/supabase", () => {
-  const query = (data: unknown): unknown =>
+  const query = (data: unknown, table = ""): unknown =>
     new Proxy({}, {
       get: (_, key) =>
-        key === "then" ? (resolve: (value: unknown) => void) => resolve({ data, error: null, count: 0 }) : () => query(data),
+        key === "then"
+          ? (resolve: (value: unknown) => void) => resolve({ data, error: null, count: 0 })
+          : (columns: unknown) => {
+              if (key === "select") state.selected[table] = String(columns);
+              return query(data, table);
+            },
     });
-  return { db: () => ({ from: (table: string) => query(state.tables[table] ?? []), rpc: () => query([]) }) };
+  return { db: () => ({ from: (table: string) => query(state.tables[table] ?? [], table), rpc: () => query([]) }) };
 });
 
 const routes = import.meta.glob<{ GET?: (request: Request, context: object) => Promise<Response> }>("../src/app/api/**/route.ts");
@@ -27,7 +32,8 @@ const ALL = Object.keys(ROLES) as Role[];
 /** Written out here instead of being read from the code, so a wrong edit there fails. */
 const EXPECTED: Record<string, Role[]> = {
   home: ALL,
-  options: ["ROLE-INTAKE", "ROLE-TRADE"],
+  options: ["ROLE-TRADE"],
+  "lots/options": ["ROLE-INTAKE"],
   lots: ["ROLE-INTAKE", "ROLE-JUDGE", "ROLE-TRADE"],
   "lots/[id]": ["ROLE-INTAKE", "ROLE-JUDGE", "ROLE-TRADE"],
   trades: ["ROLE-TRADE", "ROLE-SETTLEMENT", "AUDITOR"],
@@ -46,6 +52,7 @@ const EXPECTED: Record<string, Role[]> = {
 
 beforeEach(() => {
   state.tables = {};
+  state.selected = {};
 });
 
 describe("who can read each API", () => {
@@ -95,5 +102,35 @@ describe("home", () => {
     expect(await seen((h) => h.backlog)).toEqual(["ROLE-DELIVERY", "APPROVER"]);
     expect(await seen((h) => h.corrections)).toEqual(["ROLE-TRADE", "ROLE-SETTLEMENT", "APPROVER"]);
     expect(await seen((h) => h.expiring)).toEqual(["ROLE-TRADE", "ROLE-SYS-ADMIN"]);
+  });
+});
+
+describe("columns sent to roles that cannot open the source screen", () => {
+  const columns = async (path: string, role: Role, table: string) => {
+    expect((await get(path, role)).status).toBe(200);
+    return state.selected[table].split(",").map((c) => c.trim());
+  };
+
+  it.each([
+    ["deliveries", "ROLE-DELIVERY"],
+    ["deliveries/[id]", "ROLE-DELIVERY"],
+  ] as const)("%s has no price or amount", async (path, role) => {
+    const sent = await columns(path, role, "v_trades");
+    expect(sent.filter((c) => c === "*" || /price|amount/.test(c))).toEqual([]);
+  });
+
+  it("lots/[id] sends only the trade columns its screen shows", async () => {
+    expect(await columns("lots/[id]", "ROLE-INTAKE", "v_trades")).toEqual([
+      "id", "code", "kind", "buyer_name", "effective_qty", "effective_amount", "status",
+    ]);
+  });
+
+  it("lots/options sends wholesaler names without their qualification", async () => {
+    expect(await columns("lots/options", "ROLE-INTAKE", "v_participants")).toEqual(["id", "name"]);
+  });
+
+  it("participants has no contact, note or registration number", async () => {
+    const sent = await columns("participants", "ROLE-TRADE", "v_participants");
+    expect(sent.filter((c) => ["*", "contact", "note", "reference_no"].includes(c))).toEqual([]);
   });
 });

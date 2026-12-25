@@ -5,13 +5,13 @@ import { Button, Facts, Feedback, Field, Loading, Page, Panel } from "@/componen
 import { useUser } from "@/components/user-context";
 import { send, useApi, useSubmit } from "@/lib/client";
 import { num } from "@/lib/format";
-import type { Evaluation, Lot, Trade } from "@/lib/types";
+import type { Evaluation, Lot, LotTrade } from "@/lib/types";
 
 export default function EvaluationPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const user = useUser();
-  const { data, error } = useApi<{ lot: Lot; evaluations: Evaluation[]; trades: Trade[] }>(`/api/lots/${id}`);
+  const { data, error } = useApi<{ lot: Lot; evaluations: Evaluation[]; trades: LotTrade[] }>(`/api/lots/${id}`);
   const form = useSubmit();
   if (!data) return <Page title="評価結果登録" screen="SCR-12"><Loading error={error} /></Page>;
   const { lot, evaluations, trades } = data;
