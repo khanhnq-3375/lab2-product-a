@@ -2,16 +2,17 @@
 
 Prototype chạy thật cho luồng chính: nhận lô → đánh giá → chốt 相対取引 hoặc ghi kết quả せり → giao hàng → đối chiếu → khóa ngày → chỉnh sửa có duyệt.
 
-- **Link app:** _điền sau khi deploy_
-- **Project Supabase:** _điền sau khi tạo project_
+- **Link app:** https://lab2-product-a-sepia.vercel.app
+- **Project Supabase:** https://supabase.com/dashboard/project/zuwojnufsowemddlcvwl (tên `lab2-product-a`)
 - **Công nghệ:** Next.js, Supabase (Postgres + Auth), Vercel
 - **Danh sách màn hình, phần mock, phần để ngoài:** [docs/DANH-SACH-MAN-HINH.md](docs/DANH-SACH-MAN-HINH.md)
+- **Quick Report:** [docs/QUICK-REPORT.md](docs/QUICK-REPORT.md)
 
 Mọi dữ liệu trong app là dữ liệu giả.
 
 ## Tài khoản demo
 
-Mật khẩu chung: _điền sau khi đổ dữ liệu_
+Mật khẩu chung: `Lab2-C-rHQ2k2QCSJ` (dùng được tới hết LAB-6)
 
 | Email | Dùng để thử |
 |---|---|
@@ -38,7 +39,7 @@ Cần Node.js 22 trở lên.
 
 Dựng database mới từ đầu:
 
-1. `npx supabase link` rồi `npx supabase db push` để tạo bảng.
+1. `npx supabase link --project-ref <mã project>` rồi `npx supabase db push --remote` để tạo bảng.
 2. `npm run db:seed -- --reset` để đổ dữ liệu mẫu. **Lệnh này xóa toàn bộ dữ liệu nghiệp vụ đang có** rồi đổ lại; cũng dùng khi muốn đưa demo về trạng thái ban đầu.
 
 Kiểm tra: `npm test` (quy tắc nghiệp vụ), `npm run typecheck`, `npm run lint`.
