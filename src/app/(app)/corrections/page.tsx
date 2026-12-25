@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { ScreenLink } from "@/components/screen-link";
 import { Field, Loading, Page, Panel, Status, Table } from "@/components/ui";
 import { useApi } from "@/lib/client";
 import { at, day } from "@/lib/format";
@@ -25,8 +25,8 @@ export default function CorrectionsPage() {
           <Table
             rows={data.filter((c) => !status || c.status === status)} rowKey={(c) => c.id} empty="条件に合う訂正申請はありません"
             columns={[
-              { head: "申請", cell: (c) => <Link className="link whitespace-nowrap" href={`/corrections/${c.id}`}>{c.code}</Link> },
-              { head: "対象取引", cell: (c) => <Link className="link whitespace-nowrap" href={`/trades/${c.trade_id}`}>{c.trade_code}</Link> },
+              { head: "申請", cell: (c) => <ScreenLink className="whitespace-nowrap" href={`/corrections/${c.id}`}>{c.code}</ScreenLink> },
+              { head: "対象取引", cell: (c) => <ScreenLink className="whitespace-nowrap" href={`/trades/${c.trade_id}`}>{c.trade_code}</ScreenLink> },
               { head: "業務日", cell: (c) => day(c.business_date) }, { head: "区分", cell: (c) => c.kind }, { head: "理由", cell: (c) => c.reason },
               { head: "申請者", cell: (c) => c.requested_by_name }, { head: "申請日時", cell: (c) => at(c.requested_at) },
               { head: "状態", cell: (c) => <Status>{c.status}</Status> },

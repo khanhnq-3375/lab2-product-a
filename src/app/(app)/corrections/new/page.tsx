@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CorrectionForm } from "@/components/correction-form";
+import { ScreenLink } from "@/components/screen-link";
 import { Facts, Loading, Message, Page, Panel } from "@/components/ui";
 import { useUser } from "@/components/user-context";
 import { useApi } from "@/lib/client";
@@ -11,14 +11,11 @@ import type { Correction, Trade } from "@/lib/types";
 
 export default function NewCorrectionPage() {
   const tradeId = Number(useSearchParams().get("trade"));
-  const user = useUser();
   return (
     <Page title="訂正申請登録" screen="SCR-32">
       {!tradeId ? (
-        <Message tone="info">対象の取引を<Link className="link mx-1" href="/trades">取引一覧</Link>から選び、「訂正を申請」を押してください。</Message>
-      ) : user.can("ROLE-TRADE", "ROLE-SETTLEMENT") ? <Content tradeId={tradeId} /> : (
-        <Message tone="warn">訂正を申請できるのは取引、または照合・締めの役割のみです。</Message>
-      )}
+        <Message tone="info">対象の取引を<ScreenLink className="mx-1" href="/trades">取引一覧</ScreenLink>から選び、「訂正を申請」を押してください。</Message>
+      ) : <Content tradeId={tradeId} />}
     </Page>
   );
 }

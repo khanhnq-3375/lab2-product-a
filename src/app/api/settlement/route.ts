@@ -1,4 +1,5 @@
 import { count, currentDate, date, route, rows } from "@/lib/api";
+import { viewers } from "@/lib/screen-access";
 import { db } from "@/lib/supabase";
 
 export const GET = route(async ({ query }) => {
@@ -19,4 +20,4 @@ export const GET = route(async ({ query }) => {
     ),
   ]);
   return { business_date: businessDate, current_date: today, sheet, adjustments, days, pending_corrections };
-});
+}, { roles: viewers("SCR-25", "SCR-26") });

@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { ScreenLink } from "@/components/screen-link";
 import { ButtonLink, Field, Loading, Page, Panel, Status, Table } from "@/components/ui";
 import { useUser } from "@/components/user-context";
 import { useApi } from "@/lib/client";
@@ -31,7 +31,7 @@ export default function LotsPage() {
           <Table
             rows={rows} rowKey={(l) => l.id} empty="条件に合うロットはありません"
             columns={[
-              { head: "ロット", cell: (l) => <Link className="link whitespace-nowrap" href={`/lots/${l.id}`}>{l.code}</Link> },
+              { head: "ロット", cell: (l) => <ScreenLink className="whitespace-nowrap" href={`/lots/${l.id}`}>{l.code}</ScreenLink> },
               { head: "品目", cell: (l) => l.item_name },
               { head: "荷主", cell: (l) => l.shipper_name },
               { head: "初期数量", right: true, cell: (l) => `${num(l.initial_qty)} ${l.unit}` },

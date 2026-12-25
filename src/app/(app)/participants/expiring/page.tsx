@@ -1,15 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { ScreenLink } from "@/components/screen-link";
 import { Field, Loading, Page, Panel, Status, Table } from "@/components/ui";
 import { useApi } from "@/lib/client";
 import { day } from "@/lib/format";
 import { qualificationLabel } from "@/lib/participants";
-import type { Participant } from "@/lib/types";
+import type { ParticipantRow } from "@/lib/types";
 
 export default function ExpiringPage() {
-  const { data, error } = useApi<Participant[]>("/api/participants");
+  const { data, error } = useApi<ParticipantRow[]>("/api/participants");
   const [period, setPeriod] = useState(30);
   const rows = data
     ?.filter((p) => p.days_left !== null && (p.days_left <= period || p.qualification_status === "失効"))
@@ -28,7 +28,7 @@ export default function ExpiringPage() {
           <Table
             rows={rows} rowKey={(p) => p.id} empty="対象の参加者はいません"
             columns={[
-              { head: "参加者", cell: (p) => <Link className="link" href={`/participants/${p.id}/qualification`}>{p.name}（{p.code}）</Link> },
+              { head: "参加者", cell: (p) => <ScreenLink href={`/participants/${p.id}/qualification`}>{p.name}（{p.code}）</ScreenLink> },
               { head: "種別", cell: (p) => p.kind },
               { head: "参加根拠", cell: (p) => p.basis },
               { head: "失効日", cell: (p) => p.valid_to && day(p.valid_to) },

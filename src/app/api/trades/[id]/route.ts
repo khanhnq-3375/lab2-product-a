@@ -1,4 +1,5 @@
 import { one, recordId, route, rows } from "@/lib/api";
+import { viewers } from "@/lib/screen-access";
 import { db } from "@/lib/supabase";
 
 export const GET = route(async ({ id }) => {
@@ -15,4 +16,4 @@ export const GET = route(async ({ id }) => {
     rows(db().from("lot_evaluations").select("*, profiles(display_name)").eq("lot_id", trade.lot_id).order("id", { ascending: false }).limit(1)),
   ]);
   return { trade, deliveries, corrections, history, evaluation: evaluations[0] ?? null };
-});
+}, { roles: viewers("SCR-18", "SCR-32") });

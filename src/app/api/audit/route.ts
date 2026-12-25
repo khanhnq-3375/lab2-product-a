@@ -1,4 +1,5 @@
 import { date, route, rows, text } from "@/lib/api";
+import { viewers } from "@/lib/screen-access";
 import { db } from "@/lib/supabase";
 
 export const GET = route(
@@ -15,5 +16,5 @@ export const GET = route(
     if (query.get("result") === "denied") q = q.eq("succeeded", false);
     return rows(q.order("id", { ascending: false }).limit(200));
   },
-  { roles: ["AUDITOR", "ROLE-SYS-ADMIN"] },
+  { roles: viewers("SCR-45") },
 );

@@ -16,12 +16,14 @@ Mật khẩu chung: `Lab2-C-rHQ2k2QCSJ` (dùng được tới hết LAB-6)
 
 | Email | Dùng để thử |
 |---|---|
-| `demo@example.com` | Mọi thao tác hằng ngày: nhận lô, đánh giá, giao dịch, giao hàng, khóa ngày. **Nên bắt đầu bằng tài khoản này** |
+| `demo@example.com` | Mọi thao tác hằng ngày: nhận lô, đánh giá, giao dịch, giao hàng, khóa ngày. **Nên bắt đầu bằng tài khoản này**. Không xem được chi tiết người tham gia, tài khoản và nhật ký; dùng `admin@` hoặc `auditor@` |
 | `approver@example.com` | Duyệt yêu cầu chỉnh sửa, xác nhận ngoại lệ giao hàng |
 | `admin@example.com` | Tài khoản, phân quyền, người tham gia, 許可/承認 |
 | `auditor@example.com` | Xem nhật ký thao tác |
 | `intake@`, `judge@`, `trade@`, `delivery@`, `settlement@example.com` | Mỗi tài khoản chỉ có một vai trò, để thử phân quyền |
 | `suspended@example.com` | Tài khoản đang bị dừng, đăng nhập sẽ bị từ chối |
+
+Mỗi vai trò chỉ thấy màn hình của mình; bảng đầy đủ ở [mục 5 của danh sách màn hình](docs/DANH-SACH-MAN-HINH.md).
 
 Nhập sai mật khẩu 5 lần thì tài khoản đó bị khóa 10 phút.
 
@@ -51,6 +53,7 @@ Kiểm tra: `npm test` (quy tắc nghiệp vụ), `npm run typecheck`, `npm run 
 | `src/app/(app)` | Các màn hình |
 | `src/app/api` | API route, nơi duy nhất gọi Supabase |
 | `src/proxy.ts` | Chặn người chưa đăng nhập |
+| `src/lib/screen-access.ts` | Bảng vai trò nào xem được màn hình nào |
 | `supabase/migrations` | Bảng và hàm nghiệp vụ trong database |
 | `scripts` | Dữ liệu mẫu |
 

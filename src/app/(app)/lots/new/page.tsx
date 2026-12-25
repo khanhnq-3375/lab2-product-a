@@ -1,27 +1,22 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { ScreenLink } from "@/components/screen-link";
 import { Button, Feedback, Field, Loading, Message, Page, Panel } from "@/components/ui";
-import { useUser } from "@/components/user-context";
 import { send, useApi, useSubmit } from "@/lib/client";
 import { day } from "@/lib/format";
 import type { Options } from "@/lib/types";
 
 export default function NewLotPage() {
-  const user = useUser();
   const { data, error } = useApi<Options>("/api/options");
   const form = useSubmit();
   const [created, setCreated] = useState<{ id: number; code: string } | null>(null);
-  if (!user.can("ROLE-INTAKE")) {
-    return <Page title="ロット受付登録" screen="SCR-11"><Message tone="warn">ロットを登録できるのはロット受付の役割のみです。</Message></Page>;
-  }
   if (!data) return <Page title="ロット受付登録" screen="SCR-11"><Loading error={error} /></Page>;
   return (
     <Page title="ロット受付登録" screen="SCR-11">
       {created && (
         <Message tone="ok">
-          ロット <b>{created.code}</b> を登録しました。<Link className="link ml-2" href={`/lots/${created.id}`}>詳細を見る</Link>
+          ロット <b>{created.code}</b> を登録しました。<ScreenLink className="ml-2" href={`/lots/${created.id}`}>詳細を見る</ScreenLink>
         </Message>
       )}
       <Panel title={`業務日 ${day(data.business_date)}`}>

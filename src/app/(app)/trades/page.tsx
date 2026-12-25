@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { ScreenLink } from "@/components/screen-link";
 import { Button, Field, Loading, Page, Panel, Status, Table } from "@/components/ui";
 import { useApi } from "@/lib/client";
 import { num, yen } from "@/lib/format";
@@ -48,9 +48,9 @@ export default function TradesPage() {
           <Table
             rows={rows} rowKey={(t) => t.id} empty="条件に合う取引はありません"
             columns={[
-              { head: "取引", cell: (t) => <Link className="link whitespace-nowrap" href={`/trades/${t.id}`}>{t.code}</Link> },
+              { head: "取引", cell: (t) => <ScreenLink className="whitespace-nowrap" href={`/trades/${t.id}`}>{t.code}</ScreenLink> },
               { head: "種別", cell: (t) => t.kind },
-              { head: "ロット", cell: (t) => <Link className="link whitespace-nowrap" href={`/lots/${t.lot_id}`}>{t.lot_code}</Link> },
+              { head: "ロット", cell: (t) => <ScreenLink className="whitespace-nowrap" href={`/lots/${t.lot_id}`}>{t.lot_code}</ScreenLink> },
               { head: "品目", cell: (t) => t.item_name },
               { head: "買い手", cell: (t) => t.buyer_name },
               { head: "数量", right: true, cell: (t) => `${num(t.effective_qty)} ${t.unit}` },

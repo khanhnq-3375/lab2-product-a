@@ -4,17 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { enter } from "@/lib/client";
-import { ROLES, type Role } from "@/lib/roles";
+import { ROLES } from "@/lib/roles";
+import { Message, Page } from "./ui";
 import { useUser } from "./user-context";
 
-const MENU: { group: string; items: { href: string; label: string; roles?: Role[] }[] }[] = [
+const MENU: { group: string; items: { href: string; label: string }[] }[] = [
   { group: "", items: [{ href: "/", label: "ホーム" }] },
-  { group: "ロット", items: [{ href: "/lots", label: "ロット一覧" }, { href: "/lots/new", label: "ロット受付登録", roles: ["ROLE-INTAKE"] }] },
+  { group: "ロット", items: [{ href: "/lots", label: "ロット一覧" }, { href: "/lots/new", label: "ロット受付登録" }] },
   {
     group: "取引",
     items: [
-      { href: "/trades/new", label: "相対取引登録", roles: ["ROLE-TRADE"] },
-      { href: "/seri/new", label: "せり結果登録", roles: ["ROLE-TRADE"] },
+      { href: "/trades/new", label: "相対取引登録" },
+      { href: "/seri/new", label: "せり結果登録" },
       { href: "/trades", label: "取引一覧" },
     ],
   },
@@ -23,7 +24,7 @@ const MENU: { group: string; items: { href: string; label: string; roles?: Role[
     group: "照合・訂正",
     items: [
       { href: "/settlement", label: "日次照合表" },
-      { href: "/settlement/close", label: "業務日締め", roles: ["ROLE-SETTLEMENT"] },
+      { href: "/settlement/close", label: "業務日締め" },
       { href: "/corrections", label: "訂正申請" },
     ],
   },
@@ -31,8 +32,8 @@ const MENU: { group: string; items: { href: string; label: string; roles?: Role[
   {
     group: "管理",
     items: [
-      { href: "/accounts", label: "アカウント", roles: ["ROLE-SYS-ADMIN"] },
-      { href: "/audit", label: "監査ログ", roles: ["AUDITOR", "ROLE-SYS-ADMIN"] },
+      { href: "/accounts", label: "アカウント" },
+      { href: "/audit", label: "監査ログ" },
     ],
   },
 ];
@@ -43,9 +44,10 @@ const activeHref = (path: string) =>
 
 export function Shell({ children }: { children: ReactNode }) {
   const user = useUser();
-  const active = activeHref(usePathname());
+  const path = usePathname();
+  const active = activeHref(path);
   const [open, setOpen] = useState(false);
-  const groups = MENU.map((g) => ({ ...g, items: g.items.filter((i) => !i.roles || user.can(...i.roles)) })).filter((g) => g.items.length);
+  const groups = MENU.map((g) => ({ ...g, items: g.items.filter((i) => user.canOpen(i.href)) })).filter((g) => g.items.length);
 
   const logout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -86,7 +88,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <span className="text-muted">{user.roles.map((r) => ROLES[r]).join("・") || "役割なし"}</span>
           <button type="button" className="link min-h-9" onClick={logout}>ログアウト</button>
         </div>
-        <main className="mx-auto max-w-7xl px-4 py-6 lg:px-8">{children}</main>
+        <main className="mx-auto max-w-7xl px-4 py-6 lg:px-8">
+          {user.canOpen(path) ? children : <Page title="権限がありません"><Message tone="warn">この画面を参照する権限がありません。</Message></Page>}
+        </main>
       </div>
     </div>
   );

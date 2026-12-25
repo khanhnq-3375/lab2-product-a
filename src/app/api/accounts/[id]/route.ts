@@ -1,4 +1,5 @@
 import { ApiError, one, route, rows, run, text } from "@/lib/api";
+import { viewers } from "@/lib/screen-access";
 import { db } from "@/lib/supabase";
 
 const uuid = (id: string) => {
@@ -17,7 +18,7 @@ export const GET = route(
     );
     return { account, history };
   },
-  { roles: ["ROLE-SYS-ADMIN"] },
+  { roles: viewers("SCR-04") },
 );
 
 export const PUT = route(({ user, id, body }) =>

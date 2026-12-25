@@ -1,21 +1,22 @@
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { DeliveryList } from "@/components/delivery-list";
+import { ScreenLink } from "@/components/screen-link";
 import { Button, Facts, Feedback, Field, Loading, Message, Page, Panel, Status } from "@/components/ui";
 import { useUser } from "@/components/user-context";
 import { send, useApi, useSubmit } from "@/lib/client";
 import { num } from "@/lib/format";
 import type { Delivery, Trade } from "@/lib/types";
 
-type Data = { trade: Trade; deliveries: Delivery[] };
+type DeliveryTrade = Pick<Trade, "id" | "code" | "buyer_name" | "item_name" | "unit" | "effective_qty" | "delivered_qty" | "remaining_qty" | "delivery_status">;
+type Data = { trade: DeliveryTrade; deliveries: Delivery[] };
 
 export default function DeliveryPage() {
   const { id } = useParams<{ id: string }>();
   const user = useUser();
-  const { data, error, reload } = useApi<Data>(`/api/trades/${id}`);
+  const { data, error, reload } = useApi<Data>(`/api/deliveries/${id}`);
   if (!data) return <Page title="引渡し記録" screen="SCR-23"><Loading error={error} /></Page>;
   const { trade: t, deliveries } = data;
   const open = deliveries.filter((d) => d.exception_kind && !d.exception_confirmed_at);
@@ -24,7 +25,7 @@ export default function DeliveryPage() {
     <Page title="引渡し記録" screen="SCR-23">
       <Panel>
         <Facts items={[
-          ["取引", <Link key="t" className="link" href={`/trades/${t.id}`}>{t.code}</Link>], ["買い手", t.buyer_name], ["品目", t.item_name],
+          ["取引", <ScreenLink key="t" href={`/trades/${t.id}`}>{t.code}</ScreenLink>], ["買い手", t.buyer_name], ["品目", t.item_name],
           ["引渡済／取引数量", `${num(t.delivered_qty)}／${num(t.effective_qty)} ${t.unit}`],
           ["残数", <b key="r" className="text-2xl tabular-nums">{num(t.remaining_qty)} {t.unit}</b>], ["状態", <Status key="s">{t.delivery_status}</Status>],
         ]} />
@@ -42,7 +43,7 @@ export default function DeliveryPage() {
   );
 }
 
-function RecordDelivery({ trade, onDone }: { trade: Trade; onDone: () => void }) {
+function RecordDelivery({ trade, onDone }: { trade: DeliveryTrade; onDone: () => void }) {
   const form = useSubmit();
   const [exception, setException] = useState("");
   return (

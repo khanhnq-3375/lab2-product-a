@@ -1,7 +1,13 @@
 import { route, rows, run, text } from "@/lib/api";
+import { viewers } from "@/lib/screen-access";
 import { db } from "@/lib/supabase";
 
-export const GET = route(() => rows(db().from("v_participants").select("*").order("code").limit(500)));
+export const GET = route(
+  () => rows(
+    db().from("v_participants").select("id, code, name, kind, basis, valid_to, qualification_status, days_left, qualification_error").order("code").limit(500),
+  ),
+  { roles: viewers("SCR-06", "SCR-09") },
+);
 
 export const POST = route(({ user, body }) =>
   run("save_participant", {

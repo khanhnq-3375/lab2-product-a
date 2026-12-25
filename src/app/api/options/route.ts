@@ -1,4 +1,5 @@
 import { currentDate, route, rows } from "@/lib/api";
+import { viewers } from "@/lib/screen-access";
 import { db } from "@/lib/supabase";
 
 export const GET = route(async () => {
@@ -13,4 +14,4 @@ export const GET = route(async () => {
     ),
   ]);
   return { business_date, items, participants, lots };
-});
+}, { roles: viewers("SCR-11", "SCR-17", "SCR-20") });

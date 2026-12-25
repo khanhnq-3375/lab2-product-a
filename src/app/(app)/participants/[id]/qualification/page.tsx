@@ -1,32 +1,28 @@
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Button, Facts, Feedback, Field, Loading, Message, Page, Panel, Status } from "@/components/ui";
-import { useUser } from "@/components/user-context";
+import { ScreenLink } from "@/components/screen-link";
+import { Button, Facts, Feedback, Field, Loading, Page, Panel, Status } from "@/components/ui";
 import { send, useApi, useSubmit } from "@/lib/client";
 import { BASIS, qualificationLabel } from "@/lib/participants";
 import type { Participant } from "@/lib/types";
 
 export default function QualificationPage() {
   const { id } = useParams<{ id: string }>();
-  const user = useUser();
   const { data, error, reload } = useApi<{ participant: Participant }>(`/api/participants/${id}`);
   const form = useSubmit();
   if (!data) return <Page title="参加資格管理" screen="SCR-08"><Loading error={error} /></Page>;
   const p = data.participant;
-  const admin = user.can("ROLE-SYS-ADMIN");
   const basis = BASIS[p.kind];
   return (
     <Page title={`参加資格（${basis}）`} screen="SCR-08">
       <Panel>
         <Facts items={[
-          ["参加者", <Link key="p" className="link" href={`/participants/${p.id}`}>{p.name}（{p.code}）</Link>],
+          ["参加者", <ScreenLink key="p" href={`/participants/${p.id}`}>{p.name}（{p.code}）</ScreenLink>],
           ["種別", p.kind], ["現在の状態", <Status key="s">{qualificationLabel(p)}</Status>],
         ]} />
       </Panel>
       <Panel title={`${basis}の有効期間と状態`}>
-        {!admin && <div className="mb-4"><Message tone="info">変更できるのはシステム管理の役割のみです。</Message></div>}
         <form
           className="space-y-4"
           onSubmit={(e) => {
@@ -41,7 +37,7 @@ export default function QualificationPage() {
             });
           }}
         >
-          <fieldset disabled={!admin} className="grid gap-4 sm:grid-cols-2">
+          <fieldset className="grid gap-4 sm:grid-cols-2">
             <Field label="参加根拠" hint="種別ごとに固定です。許可と承認は別の根拠として扱います。"><input className="control" value={basis} disabled readOnly /></Field>
             <Field label={`${basis}番号`}><input className="control" name="reference_no" defaultValue={p.reference_no ?? ""} /></Field>
             <Field label="発効日" required><input className="control" type="date" name="valid_from" defaultValue={p.valid_from ?? ""} required /></Field>
@@ -54,7 +50,7 @@ export default function QualificationPage() {
             <Field label="変更理由" required><input className="control" name="reason" required /></Field>
           </fieldset>
           <Feedback {...form} />
-          {admin && <Button type="submit" disabled={form.busy}>保存</Button>}
+          <Button type="submit" disabled={form.busy}>保存</Button>
         </form>
       </Panel>
     </Page>

@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import { CorrectionForm } from "@/components/correction-form";
 import { History } from "@/components/history";
+import { ScreenLink } from "@/components/screen-link";
 import { Button, Facts, Feedback, Field, Loading, Message, Page, Panel, Status, Table } from "@/components/ui";
 import { useUser } from "@/components/user-context";
 import { send, useApi, useSubmit } from "@/lib/client";
@@ -27,7 +27,7 @@ export default function CorrectionPage() {
     <Page title={`訂正申請 ${c.code}`} screen="SCR-33">
       <Panel>
         <Facts items={[
-          ["状態", <Status key="s">{c.status}</Status>], ["対象取引", <Link key="t" className="link" href={`/trades/${c.trade_id}`}>{c.trade_code}</Link>],
+          ["状態", <Status key="s">{c.status}</Status>], ["対象取引", <ScreenLink key="t" href={`/trades/${c.trade_id}`}>{c.trade_code}</ScreenLink>],
           ["業務日", `${day(c.business_date)}（${c.day_closed ? "ロック済み" : "受付中"}）`], ["訂正区分", c.kind], ["修正理由", c.reason], ["添付証拠の番号", c.evidence_ref],
           ["申請者", `${c.requested_by_name}、${at(c.requested_at)}`],
           ...(c.decided_by_name && c.decided_at ? ([["処理者", `${c.decided_by_name}、${at(c.decided_at)}`], ["処理コメント", c.decision_comment ?? "—"]] as [string, string][]) : []),

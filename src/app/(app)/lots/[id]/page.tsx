@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
+import { ScreenLink } from "@/components/screen-link";
 import { ButtonLink, Facts, Loading, Page, Panel, Status, Table } from "@/components/ui";
 import { useUser } from "@/components/user-context";
 import { useApi } from "@/lib/client";
@@ -36,7 +36,7 @@ export default function LotPage() {
           rows={movements} rowKey={(m) => m.id} empty="履歴はありません"
           columns={[
             { head: "日時", cell: (m) => at(m.created_at) }, { head: "区分", cell: (m) => m.kind },
-            { head: "取引", cell: (m) => (m.trades ? <Link className="link" href={`/trades/${m.trades.id}`}>{m.trades.code}</Link> : "—") },
+            { head: "取引", cell: (m) => (m.trades ? <ScreenLink href={`/trades/${m.trades.id}`}>{m.trades.code}</ScreenLink> : "—") },
             { head: "増減", right: true, cell: (m) => signed(m.delta) }, { head: "残数", right: true, cell: (m) => num(m.balance) },
             { head: "実行者", cell: (m) => m.profiles.display_name },
           ]}
@@ -56,7 +56,7 @@ export default function LotPage() {
         <Table
           rows={trades} rowKey={(t) => t.id} empty="取引はありません"
           columns={[
-            { head: "取引", cell: (t) => <Link className="link" href={`/trades/${t.id}`}>{t.code}</Link> }, { head: "種別", cell: (t) => t.kind },
+            { head: "取引", cell: (t) => <ScreenLink href={`/trades/${t.id}`}>{t.code}</ScreenLink> }, { head: "種別", cell: (t) => t.kind },
             { head: "買い手", cell: (t) => t.buyer_name }, { head: "数量", right: true, cell: (t) => num(t.effective_qty) },
             { head: "金額", right: true, cell: (t) => yen(t.effective_amount) }, { head: "状態", cell: (t) => <Status>{t.status}</Status> },
           ]}

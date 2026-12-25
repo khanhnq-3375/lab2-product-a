@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-export function Page({ title, screen, actions, children }: { title: string; screen: string; actions?: ReactNode; children: ReactNode }) {
+export function Page({ title, screen, actions, children }: { title: string; screen?: string; actions?: ReactNode; children: ReactNode }) {
   return (
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-2xl font-bold">
           {title}
-          <span className="ml-3 align-middle text-xs font-normal text-muted">{screen}</span>
+          {screen && <span className="ml-3 align-middle text-xs font-normal text-muted">{screen}</span>}
         </h1>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
       </header>

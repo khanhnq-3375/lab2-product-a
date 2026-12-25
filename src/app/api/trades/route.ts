@@ -1,4 +1,5 @@
 import { currentDate, date, int, route, rows, run, text } from "@/lib/api";
+import { viewers } from "@/lib/screen-access";
 import { db } from "@/lib/supabase";
 
 export const GET = route(async ({ query }) => {
@@ -7,7 +8,7 @@ export const GET = route(async ({ query }) => {
   const base = db().from("v_trades").select("*");
   const filtered = code ? base.eq("code", code) : base.eq("business_date", businessDate);
   return { business_date: businessDate, trades: await rows(filtered.order("code").limit(1000)) };
-});
+}, { roles: viewers("SCR-16") });
 
 export const POST = route(({ user, body }) => {
   const at = text(body.seri_time);

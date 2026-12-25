@@ -1,17 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { ScreenLink } from "@/components/screen-link";
 import { ButtonLink, Field, Loading, Page, Panel, Status, Table } from "@/components/ui";
 import { useUser } from "@/components/user-context";
 import { useApi } from "@/lib/client";
 import { day } from "@/lib/format";
 import { KINDS, qualificationLabel } from "@/lib/participants";
-import type { Participant } from "@/lib/types";
+import type { ParticipantRow } from "@/lib/types";
 
 export default function ParticipantsPage() {
   const user = useUser();
-  const { data, error } = useApi<Participant[]>("/api/participants");
+  const { data, error } = useApi<ParticipantRow[]>("/api/participants");
   const [kind, setKind] = useState("");
   const [validity, setValidity] = useState("");
   const rows = data?.filter(
@@ -36,7 +36,7 @@ export default function ParticipantsPage() {
           <Table
             rows={rows} rowKey={(p) => p.id} empty="条件に合う参加者はいません"
             columns={[
-              { head: "コード", cell: (p) => <Link className="link" href={`/participants/${p.id}`}>{p.code}</Link> },
+              { head: "コード", cell: (p) => <ScreenLink href={`/participants/${p.id}`}>{p.code}</ScreenLink> },
               { head: "名称", cell: (p) => p.name },
               { head: "種別", cell: (p) => p.kind },
               { head: "参加根拠", cell: (p) => p.basis ?? "—" },

@@ -68,12 +68,47 @@ RFP và LAB-1 chưa quy định đủ các điểm này, nên tôi chọn cách 
 - Bản ghi chênh lệch tính vào ngày nghiệp vụ đang mở lúc duyệt.
 - Lô phải có kết quả đánh giá thì mới giao dịch được (theo thứ tự ở hình 11 của RFP). Trạng thái 公開 trong hình này chưa làm.
 - Khóa đăng nhập: sai 5 lần thì khóa 10 phút.
-- **Quyền xem:** chỉ SCR-03, SCR-04 (tài khoản) và SCR-45 (nhật ký) giới hạn người xem. Các màn hình khác, kể cả phần lịch sử thay đổi trong màn hình chi tiết, tài khoản nào đang hoạt động cũng xem được. LAB-1 chỉ ghi "người dùng chính" của từng màn hình, chưa nói ai bị cấm xem. Quyền **thao tác** thì được kiểm tra theo vai trò.
+- **Quyền xem:** giới hạn theo bảng ở mục 5. RFP không có bảng quyền xem, LAB-1 chỉ ghi "người dùng chính" của từng màn hình, nên đây là giả định cần khách xác nhận.
 - **Mã vai trò:** các mã `ROLE-*` lấy từ RFP 02-03. RFP và LAB-1 có nhắc 承認者 (FR-CORR-02) và 内部監査 (FR-AUDIT-02) nhưng không đặt mã, nên prototype tự đặt là `APPROVER` và `AUDITOR`. Không có `ROLE-RULE-ADMIN` vì phần quy tắc/tỷ lệ để ngoài phạm vi.
 - **Nhật ký đăng nhập sai** ghi cả email không tồn tại, vì FR-IAM-01 yêu cầu lưu log khi từ chối người dùng không hợp lệ. Chưa có giới hạn số lần gọi theo địa chỉ mạng; làm thật thì cần thêm.
 - **Hiệu năng:** đủ cho dữ liệu demo, chưa tối ưu và chưa thử với tải của RFP (600 lô, 1.200 giao dịch/ngày).
 
-## 5. Để ngoài phạm vi (21 màn hình)
+## 5. Ai xem được màn hình nào
+
+- **●**: LAB-1 ghi là "người dùng chính" (sheet `4_Screen`)
+- **＋**: prototype thêm, LAB-1 không ghi
+- Ô trống: không xem được. Màn hình bị ẩn khỏi menu; mở thẳng đường dẫn hoặc gọi thẳng API đều bị từ chối
+
+| Màn hình | Nhận lô | Đánh giá | Giao dịch | Giao hàng | Đối chiếu | Người duyệt | Kiểm toán | Quản trị |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| SCR-05 | ● | ● | ● | ● | ● | ● | ● | ● |
+| SCR-10 | ● | ● | ● | | | | | |
+| SCR-11 | ● | | | | | | | |
+| SCR-12 | | ● | | | | | | |
+| SCR-13 | ● | ＋ | ● | | | | | |
+| SCR-16 | | | ● | | ● | | ＋ | |
+| SCR-18 | | | ● | | ● | | ● | |
+| SCR-17, 19, 20 | | | ● | | | | | |
+| SCR-22, 23 | | | | ● | | ＋ | | |
+| SCR-25, 26 | | | | | ● | | | |
+| SCR-31 | | | ● | | ● | ● | | |
+| SCR-32 | | | ● | | ● | | | |
+| SCR-33 | | | ＋ | | ＋ | ● | | |
+| SCR-06, 09 | | | ● | | | | | ● |
+| SCR-07, 08 | | | | | | | | ● |
+| SCR-03, 04 | | | | | | | | ● |
+| SCR-45 | | | | | | | ● | ● |
+
+Lý do thêm các ô ＋:
+
+- SCR-13: nút nhập đánh giá nằm ở màn hình này.
+- SCR-16: kiểm toán cần chỗ tìm giao dịch để mở SCR-18.
+- SCR-22, 23: người duyệt xác nhận ngoại lệ giao hàng tại đây (QA-05).
+- SCR-33: người gửi cần xem kết quả và bổ sung khi bị yêu cầu thêm thông tin.
+
+Trang chủ (SCR-05): ai cũng thấy số đếm. Số tiền chỉ hiện với giao dịch và đối chiếu. Bảng chi tiết chỉ hiện với vai trò mở được màn hình tương ứng.
+
+## 6. Để ngoài phạm vi (21 màn hình)
 
 | Mã | Màn hình | Vì sao để lại |
 |---|---|---|

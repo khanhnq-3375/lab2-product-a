@@ -1,4 +1,5 @@
 import { one, recordId, route, rows, run, text } from "@/lib/api";
+import { viewers } from "@/lib/screen-access";
 import { db } from "@/lib/supabase";
 
 export const GET = route(async ({ id }) => {
@@ -8,7 +9,7 @@ export const GET = route(async ({ id }) => {
       .order("id", { ascending: false }).limit(50),
   );
   return { participant, history };
-});
+}, { roles: viewers("SCR-07", "SCR-08") });
 
 export const PUT = route(({ user, id, body }) =>
   run("save_participant", {

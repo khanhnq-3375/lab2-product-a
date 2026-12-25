@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import { CancelTrade } from "@/components/cancel-trade";
 import { DeliveryList } from "@/components/delivery-list";
 import { History } from "@/components/history";
+import { ScreenLink } from "@/components/screen-link";
 import { ButtonLink, Facts, Loading, Message, Page, Panel, Status, Table } from "@/components/ui";
 import { useUser } from "@/components/user-context";
 import { useApi } from "@/lib/client";
@@ -29,7 +29,7 @@ export default function TradePage() {
       actions={active && <>
         {cancellable && user.can("ROLE-TRADE") && <CancelTrade trade={t} onDone={reload} />}
         {!pending && user.can("ROLE-TRADE", "ROLE-SETTLEMENT") && <ButtonLink variant="secondary" href={`/corrections/new?trade=${t.id}`}>訂正を申請</ButtonLink>}
-        <ButtonLink href={`/deliveries/${t.id}`}>引渡しを見る</ButtonLink>
+        {user.canOpen(`/deliveries/${t.id}`) && <ButtonLink href={`/deliveries/${t.id}`}>引渡しを見る</ButtonLink>}
       </>}
     >
       {!active && <Message tone="bad">取消済み：{t.cancel_reason}（{t.cancelled_by_name}、{t.cancelled_at && at(t.cancelled_at)}）</Message>}
@@ -45,7 +45,7 @@ export default function TradePage() {
       </Panel>
       <Panel title="ロットと評価">
         <Facts items={[
-          ["ロット", <Link key="l" className="link" href={`/lots/${t.lot_id}`}>{t.lot_code}</Link>], ["品目", t.item_name], ["荷主", t.shipper_name],
+          ["ロット", <ScreenLink key="l" href={`/lots/${t.lot_id}`}>{t.lot_code}</ScreenLink>], ["品目", t.item_name], ["荷主", t.shipper_name],
           ["評価結果", evaluation?.result ?? "—"], ["評価者", evaluation?.profiles.display_name ?? "—"],
         ]} />
       </Panel>
@@ -54,7 +54,7 @@ export default function TradePage() {
         <Table
           rows={corrections} rowKey={(c) => c.id} empty="訂正はありません"
           columns={[
-            { head: "申請", cell: (c) => <Link className="link" href={`/corrections/${c.id}`}>{c.code}</Link> }, { head: "区分", cell: (c) => c.kind },
+            { head: "申請", cell: (c) => <ScreenLink href={`/corrections/${c.id}`}>{c.code}</ScreenLink> }, { head: "区分", cell: (c) => c.kind },
             { head: "数量差", right: true, cell: (c) => (c.delta_qty === null ? "—" : signed(c.delta_qty)) },
             { head: "差額", right: true, cell: (c) => (c.delta_amount === null ? "—" : `${signed(c.delta_amount)}円`) },
             { head: "計上日", cell: (c) => (c.adjustment_date ? day(c.adjustment_date) : "—") }, { head: "状態", cell: (c) => <Status>{c.status}</Status> },
@@ -63,7 +63,7 @@ export default function TradePage() {
       </Panel>
       <Panel title="精算">
         <p>
-          <Link className="link" href={`/settlement?date=${t.business_date}`}>{day(t.business_date)} の日次照合表</Link>
+          <ScreenLink href={`/settlement?date=${t.business_date}`}>{day(t.business_date)} の日次照合表</ScreenLink>
           に計上します。完納奨励金の計算は試作版の対象外です。
         </p>
       </Panel>

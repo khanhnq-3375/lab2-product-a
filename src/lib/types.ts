@@ -36,6 +36,8 @@ export type Participant = {
   valid_from: string | null; valid_to: string | null; qualification_status: string | null; days_left: number | null; qualification_error: string | null;
 };
 
+export type ParticipantRow = Omit<Participant, "contact" | "note" | "reference_no" | "valid_from">;
+
 export type AuditLog = {
   id: number; occurred_at: string; actor_name: string; action: string; succeeded: boolean; entity: string; entity_code: string;
   trade_code: string | null; business_date: string | null; participant_code: string | null;

@@ -1,7 +1,11 @@
 import { int, route, rows, run, text } from "@/lib/api";
+import { viewers } from "@/lib/screen-access";
 import { db } from "@/lib/supabase";
 
-export const GET = route(() => rows(db().from("v_corrections").select("*").order("id", { ascending: false }).limit(300)));
+export const GET = route(
+  () => rows(db().from("v_corrections").select("*").order("id", { ascending: false }).limit(300)),
+  { roles: viewers("SCR-31") },
+);
 
 export const POST = route(({ user, body }) =>
   run("submit_correction", {

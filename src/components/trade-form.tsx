@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { send, useApi, useSubmit } from "@/lib/client";
 import { day, num, yen } from "@/lib/format";
 import type { Options, Trade } from "@/lib/types";
+import { ScreenLink } from "./screen-link";
 import { Button, Feedback, Field, Loading, Message, Panel } from "./ui";
 
 type Created = { id: number; code: string; available_qty: number };
@@ -99,7 +99,7 @@ export function TradeForm({ kind, initialLot }: { kind: Trade["kind"]; initialLo
         <Feedback error={form.error && `確定できませんでした。${form.error}`} />
         {created && (
           <Message tone="ok">
-            取引 <Link className="link" href={`/trades/${created.id}`}>{created.code}</Link> を確定しました。ロットの残数は {num(created.available_qty)} です。
+            取引 <ScreenLink href={`/trades/${created.id}`}>{created.code}</ScreenLink> を確定しました。ロットの残数は {num(created.available_qty)} です。
           </Message>
         )}
       </div>

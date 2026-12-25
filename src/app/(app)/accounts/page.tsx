@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { ScreenLink } from "@/components/screen-link";
 import { Field, Loading, Page, Panel, Status, Table } from "@/components/ui";
 import { useApi } from "@/lib/client";
 import { ROLES, type Role } from "@/lib/roles";
@@ -38,7 +38,7 @@ export default function AccountsPage() {
           <Table
             rows={rows} rowKey={(a) => a.id} empty="条件に合うアカウントはありません"
             columns={[
-              { head: "氏名", cell: (a) => <Link className="link" href={`/accounts/${a.id}`}>{a.display_name}</Link> },
+              { head: "氏名", cell: (a) => <ScreenLink href={`/accounts/${a.id}`}>{a.display_name}</ScreenLink> },
               { head: "メール", cell: (a) => a.email },
               { head: "役割", cell: (a) => a.profile_roles.map((r) => ROLES[r.role_code as Role]).join("、") || "—" },
               { head: "状態", cell: (a) => <Status>{a.status === "active" ? "利用中" : "停止中"}</Status> },

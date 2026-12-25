@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { Button, Facts, Feedback, Field, Loading, Message, Page, Panel } from "@/components/ui";
+import { Button, Facts, Feedback, Field, Loading, Page, Panel } from "@/components/ui";
 import { useUser } from "@/components/user-context";
 import { send, useApi, useSubmit } from "@/lib/client";
 import { num } from "@/lib/format";
@@ -19,8 +19,7 @@ export default function EvaluationPage() {
   return (
     <Page title="評価結果登録" screen="SCR-12">
       <Panel><Facts items={[["ロット", lot.code], ["品目", lot.item_name], ["荷主", lot.shipper_name], ["初期数量", `${num(lot.initial_qty)} ${lot.unit}`]]} /></Panel>
-      {!user.can("ROLE-JUDGE") ? <Message tone="warn">評価を登録できるのは目視評価の役割のみです。</Message> : (
-        <Panel title="目視による評価">
+      <Panel title="目視による評価">
           <form
             className="space-y-5 [&_input]:min-h-14"
             onSubmit={(e) => {
@@ -45,8 +44,7 @@ export default function EvaluationPage() {
             <Feedback {...form} />
             <Button type="submit" disabled={form.busy}>評価を保存</Button>
           </form>
-        </Panel>
-      )}
+      </Panel>
     </Page>
   );
 }
