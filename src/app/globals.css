@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Meiryo", system-ui, sans-serif;
+  --color-ink: #14242e;
+  --color-muted: #566a75;
+  --color-line: #d5dee2;
+  --color-ground: #f1f5f6;
+  --color-panel: #ffffff;
+  --color-deep: #0e2f3f;
+  --color-sea: #0b6b7f;
+  --color-sea-dark: #085366;
+  --color-ok: #17673f;
+  --color-warn: #8a5300;
+  --color-bad: #a92b22;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-size: 15px;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-sea) 55%, transparent);
+  outline-offset: 1px;
+}
+
+@layer components {
+  .control {
+    @apply min-h-11 w-full rounded-md border border-[#8ea1ab] bg-white px-3 text-base disabled:bg-ground disabled:text-muted;
+  }
+  textarea.control {
+    @apply min-h-20 py-2;
+  }
+  .panel {
+    @apply rounded-lg border border-line bg-panel;
+  }
+  .link {
+    @apply font-medium text-sea underline underline-offset-2 hover:text-sea-dark;
+  }
+}
