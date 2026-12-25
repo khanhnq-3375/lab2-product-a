@@ -263,6 +263,13 @@ describe("権限・監査 (US-01, US-21)", () => {
     expect(log).toEqual({ before_value: { status: "active", roles: ["ROLE-TRADE"] }, after_value: { status: "suspended", roles: ["ROLE-JUDGE"] } });
   });
 
+  it("refuses and logs a non-admin before revealing whether an account exists", async () => {
+    const missing = "00000000-0000-0000-0000-000000000999";
+    await refused(rpc("save_account", { p_actor: ctx.actors.trade, p_profile: missing, p_roles: [], p_status: "active", p_reason: "x" }), "権限がありません");
+    const logs = await ctx.db.all("select entity_code from audit_logs where action = '権限変更' and not succeeded");
+    expect(logs).toEqual([{ entity_code: missing }]);
+  });
+
   it("cannot edit or delete the log", async () => {
     await expect(ctx.pg.query("update audit_logs set reason = 'x'")).rejects.toThrow("変更・削除できません");
     await expect(ctx.pg.query("delete from audit_logs")).rejects.toThrow("変更・削除できません");
