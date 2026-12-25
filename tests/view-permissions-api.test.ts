@@ -119,10 +119,11 @@ describe("columns sent to roles that cannot open the source screen", () => {
     expect(sent.filter((c) => c === "*" || /price|amount/.test(c))).toEqual([]);
   });
 
-  it("lots/[id] sends only the trade columns its screen shows", async () => {
-    expect(await columns("lots/[id]", "ROLE-INTAKE", "v_trades")).toEqual([
-      "id", "code", "kind", "buyer_name", "effective_qty", "effective_amount", "status",
-    ]);
+  it("lots/[id] sends the buyer and amount of a trade only to the trade role", async () => {
+    const shared = ["id", "code", "kind", "effective_qty", "status"];
+    expect(await columns("lots/[id]", "ROLE-INTAKE", "v_trades")).toEqual(shared);
+    expect(await columns("lots/[id]", "ROLE-JUDGE", "v_trades")).toEqual(shared);
+    expect(await columns("lots/[id]", "ROLE-TRADE", "v_trades")).toEqual([...shared, "buyer_name", "effective_amount"]);
   });
 
   it("lots/options sends wholesaler names without their qualification", async () => {

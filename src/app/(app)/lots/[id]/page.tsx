@@ -16,6 +16,7 @@ export default function LotPage() {
   const { data, error } = useApi<Data>(`/api/lots/${id}`);
   if (!data) return <Page title="ロット詳細・履歴" screen="SCR-13"><Loading error={error} /></Page>;
   const { lot, evaluations, movements, trades } = data;
+  const showsTradeDetail = user.canOpen("/trades");
   return (
     <Page
       title={`ロット ${lot.code}`} screen="SCR-13"
@@ -57,8 +58,10 @@ export default function LotPage() {
           rows={trades} rowKey={(t) => t.id} empty="取引はありません"
           columns={[
             { head: "取引", cell: (t) => <ScreenLink href={`/trades/${t.id}`}>{t.code}</ScreenLink> }, { head: "種別", cell: (t) => t.kind },
-            { head: "買い手", cell: (t) => t.buyer_name }, { head: "数量", right: true, cell: (t) => num(t.effective_qty) },
-            { head: "金額", right: true, cell: (t) => yen(t.effective_amount) }, { head: "状態", cell: (t) => <Status>{t.status}</Status> },
+            ...(showsTradeDetail ? [{ head: "買い手", cell: (t: LotTrade) => t.buyer_name }] : []),
+            { head: "数量", right: true, cell: (t) => num(t.effective_qty) },
+            ...(showsTradeDetail ? [{ head: "金額", right: true, cell: (t: LotTrade) => yen(t.effective_amount ?? 0) }] : []),
+            { head: "状態", cell: (t) => <Status>{t.status}</Status> },
           ]}
         />
       </Panel>

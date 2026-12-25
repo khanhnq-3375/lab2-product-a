@@ -38,7 +38,8 @@ export type Participant = {
 
 export type ParticipantRow = Omit<Participant, "contact" | "note" | "reference_no" | "valid_from">;
 
-export type LotTrade = Pick<Trade, "id" | "code" | "kind" | "buyer_name" | "effective_qty" | "effective_amount" | "status">;
+/** The buyer and amount are present only for users who may open the trade list. */
+export type LotTrade = Pick<Trade, "id" | "code" | "kind" | "effective_qty" | "status"> & Partial<Pick<Trade, "buyer_name" | "effective_amount">>;
 
 export type AuditLog = {
   id: number; occurred_at: string; actor_name: string; action: string; succeeded: boolean; entity: string; entity_code: string;

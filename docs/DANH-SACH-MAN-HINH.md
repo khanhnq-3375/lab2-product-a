@@ -106,6 +106,8 @@ Lý do thêm các ô ＋:
 - SCR-22, 23: người duyệt xác nhận ngoại lệ giao hàng tại đây (QA-05).
 - SCR-33: người gửi cần xem kết quả và bổ sung khi bị yêu cầu thêm thông tin.
 
+Chi tiết lô (SCR-13): người nhận lô và người đánh giá thấy mã, loại, số lượng, trạng thái của các giao dịch trong lô, nhưng không thấy người mua và số tiền.
+
 Trang chủ (SCR-05): ai cũng thấy số đếm. Số tiền chỉ hiện với giao dịch và đối chiếu. Bảng chi tiết chỉ hiện với vai trò mở được màn hình tương ứng.
 
 ## 6. Để ngoài phạm vi (21 màn hình)
