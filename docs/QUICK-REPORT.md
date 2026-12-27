@@ -13,7 +13,7 @@ Tôi dùng Claude Code (ứng dụng desktop) với **2 session**, mỗi session
 
 - **Skill:** `tkm:takumi` (đi từ đọc tài liệu, viết code, viết test đến kiểm tra).
 - **Đầu vào:** RFP, bảng phân tích và file Excel của LAB-1 (danh sách màn hình, user story, giả định).
-- **Tôi quyết định:** phạm vi 25 màn hình luồng chính, giao diện tiếng Nhật, repo private, chỉ deploy sau khi đã thử ở máy, duyệt bảng vai trò nào xem được màn hình nào.
+- **Tôi quyết định:** phạm vi 25 màn hình luồng chính, giao diện tiếng Nhật, repo public, chỉ deploy sau khi đã thử ở máy, duyệt bảng vai trò nào xem được màn hình nào.
 - **Kiểm tra:** Vitest và PGlite (Postgres chạy trong máy) để thử quy tắc nghiệp vụ; Playwright điều khiển trình duyệt Edge để bấm qua 25 màn hình (script chạy tạm khi kiểm tra, không nằm trong repo).
 - **Đưa lên mạng:** Supabase CLI, Vercel CLI, GitHub CLI.
 

@@ -3,7 +3,7 @@
 Prototype chạy thật cho luồng chính: nhận lô → đánh giá → chốt 相対取引 hoặc ghi kết quả せり → giao hàng → đối chiếu → khóa ngày → chỉnh sửa có duyệt.
 
 - **Link app:** https://lab2-product-a-sepia.vercel.app
-- **Source code (GitHub):** https://github.com/khanhnq-3375/lab2-product-a (repo private, cần được mời mới xem được)
+- **Source code (GitHub):** https://github.com/khanhnq-3375/lab2-product-a (repo public)
 - **Project Supabase:** https://supabase.com/dashboard/project/zuwojnufsowemddlcvwl (tên `lab2-product-a`)
 - **Công nghệ:** Next.js, Supabase (Postgres + Auth), Vercel
 - **Danh sách màn hình, phần mock, phần để ngoài:** [docs/DANH-SACH-MAN-HINH.md](docs/DANH-SACH-MAN-HINH.md)
